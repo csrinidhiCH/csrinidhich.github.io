@@ -117,8 +117,8 @@ pre code{background:none!important;padding:0!important;color:#dbe8f5}
 <main id="v-home">
   <section class="band"><div class="wrap">
     <h1>Srinidhi Chiruvolu</h1>
-    <p class="role">Senior .NET Full Stack Developer · California</p>
-    <p class="lead">10+ years building enterprise applications across financial services, healthcare, government, retail and insurance. I work end to end: C# and ASP.NET Core services, Angular and React front ends, SQL Server and Oracle data layers, and Azure or AWS delivery with Docker, Kubernetes and CI/CD.</p>
+    <p class="role">Senior .NET Full Stack Developer</p>
+    <p class="lead">10+ years building and supporting enterprise applications, with deep SQL Server work at the center: T-SQL, stored procedures, views, query optimization and SSRS reporting. Around that I build C# and ASP.NET Core services, REST APIs, and Angular, HTML5, CSS3 and JavaScript front ends, shipped through Azure DevOps CI/CD. Much of my work has been in government and healthcare systems with sensitive, regulated data.</p>
     <div class="row">
       <a class="btn solid" href="#projects">View projects</a>
       <a class="btn" href="mailto:srinidhichiruvolu142@gmail.com">Email me</a>
@@ -133,7 +133,7 @@ pre code{background:none!important;padding:0!important;color:#dbe8f5}
 
   <section class="band alt"><div class="wrap">
     <h2>Skills</h2>
-    <p class="mute" style="margin:0">The tools I use day to day, grouped by where they sit in the stack.</p>
+    <p class="mute" style="margin:0">The skills I bring to SQL Server–centered .NET work, grouped by where they sit in the stack.</p>
     <div class="sk" id="skills"></div>
   </div></section>
 
@@ -148,7 +148,6 @@ pre code{background:none!important;padding:0!important;color:#dbe8f5}
     <p class="lead">Open to senior .NET full stack roles. Email is the quickest way to reach me.</p>
     <dl class="ct">
       <div><dt>Email</dt><dd><a href="mailto:srinidhichiruvolu142@gmail.com">srinidhichiruvolu142@gmail.com</a></dd></div>
-      <div><dt>Location</dt><dd>California, USA</dd></div>
       <div><dt>Education</dt><dd>Computer Science and Engineering<br><span class="small">Sri Indu Institute of Engineering and Technology, 2015</span></dd></div>
     </dl>
   </div></footer>
@@ -690,31 +689,31 @@ $(function () {
 <script>
 {
 const P=[
- {id:'lpl',co:'LPL Financial',where:'Fort Mill, SC',role:'Senior .NET Full Stack Developer',from:[2024,5],to:null,dom:'Financial services',
+ {id:'lpl',co:'LPL Financial',role:'Senior .NET Full Stack Developer',from:[2024,5],to:null,dom:'Financial services',
   name:'Advisor portfolio and client account platform',
   sum:'A microservices platform that financial advisors use to onboard clients, track portfolios, manage accounts and run investment workflows, built to SOX and PCI DSS requirements.',
   did:['Built backend modules in ASP.NET Web API and C# for onboarding, portfolio tracking, account management and advisor servicing, using the Repository pattern and dependency injection.','Developed Angular and TypeScript screens for advisors to manage client portfolios and review investment performance.','Secured REST APIs with OAuth2 and JWT, and kept data in SQL Server with T-SQL, stored procedures and SSRS reporting.','Integrated Apache Kafka for event-driven portfolio updates and notifications across services.','Shipped through Azure DevOps CI/CD to Docker on AKS, behind Azure API Management, with xUnit, Karma and Jasmine tests.'],
   stack:['ASP.NET Web API','C#','Angular','TypeScript','ADO.NET','SQL Server','SSRS','Apache Kafka','OAuth2 / JWT','Azure App Services','Azure API Management','AKS','Docker','xUnit','Karma / Jasmine'],
   code:[['PortfolioController.cs','csharp','REST endpoint with claim check, plus an ADO.NET repository calling a stored procedure.'],['PortfolioEventPublisher.cs','csharp','Kafka producer with idempotence, keyed by account to keep events in order.'],['client-holdings.component.ts','typescript','Angular component and service for the advisor holdings view.']]},
- {id:'quest',co:'Quest Diagnostics',where:'Chantilly, VA',role:'Senior .NET Developer',from:[2021,12],to:[2024,3],dom:'Healthcare',
+ {id:'quest',co:'Quest Diagnostics',role:'Senior .NET Developer',from:[2021,12],to:[2024,3],dom:'Healthcare',
   name:'Specimen tracking and lab workflow platform',
   sum:'Microservices that follow each specimen from collection through pickup, routing, processing and results, giving lab operations live status visibility under HIPAA.',
   did:['Engineered ASP.NET Core Web API services for specimen collection, pickup monitoring, routing updates, processing stages and alerts.','Implemented data access with Entity Framework Core over SQL Server stored procedures and views.','Introduced RabbitMQ for status notifications, background jobs and workflow events between lab services.','Built Angular screens for searching specimens and monitoring status, tested with Jest and Cypress.','Supported HIPAA, PHI handling and HL7 exchange; deployed with Docker on Amazon EKS and monitored in CloudWatch.'],
   stack:['ASP.NET Core Web API','.NET Core','C#','Entity Framework Core','SQL Server','RabbitMQ','Angular','TypeScript','OAuth2 / JWT','HL7','AWS EC2 / S3 / CloudWatch','Amazon EKS','Docker','xUnit','Jest','Cypress'],
   code:[['SpecimenStatusService.cs','csharp','Status transitions as data, saved with EF Core and announced over RabbitMQ.'],['SpecimenStatusServiceTests.cs','csharp','xUnit facts and theories covering valid and invalid transitions.']]},
- {id:'utah',co:'State of Utah',where:'Salt Lake City, UT',role:'.NET Full Stack Developer',from:[2019,12],to:[2021,11],dom:'Government',
+ {id:'utah',co:'State of Utah',role:'.NET Full Stack Developer',from:[2019,12],to:[2021,11],dom:'Government',
   name:'Record management and workflow system',
   sum:'An N-tier application where program staff search, review and update records and track workflow activity, with SOAP integrations to connected state and third-party systems.',
   did:['Built React screens for searching records, reviewing details, updating information and tracking workflow activity.','Implemented ASP.NET Core Web API services for record management, workflow processing and data validation.','Built and consumed SOAP services exchanging XML with internal modules and third-party systems.','Wrote PL/SQL procedures, functions, packages and views in Oracle, and helped migrate legacy data into Oracle.','Added RabbitMQ for background processing; secured with OAuth2, OpenID Connect and SSL/TLS.'],
   stack:['React','JavaScript','ASP.NET Core Web API','C#','SOAP / XML','ADO.NET','Oracle','PL/SQL','RabbitMQ','OAuth2 / OpenID Connect','AWS','Azure DevOps','NUnit','Jest / React Testing Library'],
   code:[['RecordSearch.jsx','javascript','React search with debounce, request cancellation and every state handled.'],['record_workflow_pkg.sql','sql','Oracle PL/SQL package that updates a record and audits it in one transaction.']]},
- {id:'kroger',co:'Kroger',where:'Blue Ash, OH',role:'.NET Developer',from:[2017,9],to:[2019,10],dom:'Retail',
+ {id:'kroger',co:'Kroger',role:'.NET Developer',from:[2017,9],to:[2019,10],dom:'Retail',
   name:'Store inventory and sales management system',
   sum:'An internal retail application for store operations teams to review inventory levels, adjust stock, request replenishment and monitor sales across stores.',
   did:['Built backend modules in .NET Core, ASP.NET MVC and Web API for stock adjustments, replenishment requests, product movement and store sales.','Implemented data access with Entity Framework Core and Dapper over SQL Server, with MongoDB for flexible catalog attributes and activity logs.','Developed Angular screens to search products, review stock levels and monitor sales, tested with Jasmine.','Used MSMQ for asynchronous inventory and replenishment messages to downstream retail systems.','Built Crystal Reports dashboards on stock movement and sales; hosted on Azure with Docker.'],
   stack:['.NET Core','ASP.NET MVC','C#','Web API','Entity Framework Core','Dapper','SQL Server','MongoDB','Angular','TypeScript','RxJS','MSMQ','OAuth2 / RBAC','Azure','Docker','Crystal Reports','xUnit','Jasmine'],
   code:[['InventoryRepository.cs','csharp','Dapper stock adjustment in a transaction that refuses negative stock.'],['product-lookup.component.ts','typescript','Angular lookup with RxJS debounce and low-stock flagging.']]},
- {id:'star',co:'Star Life Insurance',where:'Hyderabad, India',role:'Software Developer',from:[2015,6],to:[2017,7],dom:'Insurance',
+ {id:'star',co:'Star Life Insurance',role:'Software Developer',from:[2015,6],to:[2017,7],dom:'Insurance',
   name:'Policy renewal and customer service system',
   sum:'An internal insurance application for policy updates, renewal processing and customer service requests, delivered in a Waterfall model.',
   did:['Built backend modules in .NET, ASP.NET MVC and C# for policy updates, customer changes, renewals and service requests.','Developed and enhanced UI components with HTML, CSS, JavaScript, jQuery and AJAX, adding fields and controls as requirements changed.','Built and consumed SOAP web services using XML to talk to connected internal systems.','Helped migrate older service components from VB.NET to C#.','Tested with NUnit and Selenium; worked in Visual Studio, SSMS and TFS.'],
@@ -722,14 +721,13 @@ const P=[
   code:[['RenewalController.cs','csharp','MVC renewal flow with model validation and anti-forgery protection.'],['customer-details.js','javascript','jQuery AJAX save with clear success and error messages.']]}
 ];
 const SK=[
- ['Backend','C#, .NET Core, ASP.NET Core Web API, ASP.NET MVC, Web API, WCF, LINQ, Multithreading'],
- ['Frontend','Angular, React, TypeScript, JavaScript (ES6+), Redux Toolkit, RxJS, HTML5, CSS3, Bootstrap, jQuery, AJAX'],
- ['Data','SQL Server, Oracle, PostgreSQL, MongoDB, T-SQL, PL/SQL, Entity Framework Core, ADO.NET, Dapper'],
- ['Cloud and DevOps','Azure (App Service, AKS, API Management, Monitor), AWS (EC2, S3, EKS, API Gateway, Lambda, CloudWatch), Docker, Kubernetes, Azure DevOps CI/CD'],
- ['Messaging and APIs','REST, SOAP, Apache Kafka, RabbitMQ, MSMQ, JSON, XML'],
- ['Security and compliance','OAuth2, JWT, OpenID Connect, RBAC, SSL/TLS, HIPAA, PHI, PCI DSS, SOX, EDI 837 / 835'],
- ['Testing','xUnit, NUnit, Jest, React Testing Library, Karma, Jasmine, Cypress, Selenium, Postman, Swagger UI'],
- ['Practices and tools','Microservices, N-Tier, MVC, Repository pattern, Dependency Injection, Agile / Scrum, Git, Visual Studio, JIRA']
+ ['SQL Server and reporting','SQL Server, T-SQL, Stored procedures, Views, Query optimization, SSRS'],
+ ['.NET and APIs','C#, .NET, .NET Core, ASP.NET Core Web API, ASP.NET MVC, RESTful APIs'],
+ ['Front end','HTML5, CSS3, JavaScript, Angular, Bootstrap, Responsive design'],
+ ['DevOps and source control','Azure DevOps, CI/CD pipelines, Git, GitHub'],
+ ['Cloud','AWS EC2, AWS S3, AWS CloudWatch'],
+ ['Sensitive and regulated data','HIPAA, PHI, PCI DSS, SOX'],
+ ['How I work','Enterprise production support, Legacy modernization']
 ];
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -762,7 +760,7 @@ function renderProject(p){
   document.querySelectorAll('.pl').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p.id));
   const i=P.indexOf(p),prev=P[i-1],next=P[i+1];
   $('detail').innerHTML='<p class="role" style="margin:0 0 4px">'+esc(p.co)+'</p><h2>'+esc(p.name)+'</h2>'+
-   '<div class="meta"><span><b>'+esc(p.role)+'</b></span><span>'+esc(span(p))+'</span><span>'+esc(p.where)+'</span><span>'+esc(p.dom)+'</span></div>'+
+   '<div class="meta"><span><b>'+esc(p.role)+'</b></span><span>'+esc(span(p))+'</span><span>'+esc(p.dom)+'</span></div>'+
    '<p class="lead" style="margin:0">'+esc(p.sum)+'</p>'+
    '<div class="cols"><div><h3>What I built</h3><ul>'+p.did.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></div><div><h3>Tech stack</h3><div class="chips">'+p.stack.map(s=>'<span class="chip">'+esc(s)+'</span>').join('')+'</div></div></div>'+
    '<h3>Code samples</h3><div class="code"><div class="ch" role="tablist" aria-label="Code files">'+p.code.map((c,k)=>'<button class="tab" role="tab" data-t="'+k+'">'+esc(c[0])+'</button>').join('')+'<button class="copy" id="copy">Copy</button></div><div class="cap" id="cap"></div><pre><code id="src"></code></pre></div>'+
