@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Srinidhi Chiruvolu Portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio website for a Senior .NET Full Stack Developer. It has a home page with a career timeline, skills and contact details, and a projects section where each project shows what was built, the tech stack and illustrative code samples in C#, TypeScript, JavaScript and SQL. Deep navy pages with sky-blue and pink accents, like a résumé site or developer showcase.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a developer's own site, confident and calm
+   IDEA an atlas plate of a career: one shared time axis, projects as plotted territory
+   PICTURE the career timeline 2015 to now, each role a bar at true scale, clickable into its project
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a for the current role
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk; JetBrains Mono for code
+   LAYOUT name across the top, timeline full width beneath; phone stacks name, timeline, links */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--deep:#071a2e;--ink:#ffffff;--mute:#b9cde0;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px)}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px;margin-right:auto}
+.nl{color:var(--mute);text-decoration:none;font-weight:600;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nl:hover,.nl[aria-current=page]{color:var(--ink);border-color:var(--pink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--sky);color:var(--sky);background:none;font:inherit;font-weight:700;cursor:pointer}
+.btn.solid{background:var(--sky);color:var(--bg)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,.nl:focus-visible,.tab:focus-visible,.pl:focus-visible,.bar:focus-visible,.pc:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1{font-weight:300;font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+.role{font-size:clamp(19px,2.2vw,24px);color:var(--sky);margin:0 0 14px}
+.lead{max-width:62ch;color:var(--mute);font-size:17px;margin:0 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+/* timeline */
+.tl{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:18px}
+.axis,.tr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}
+.ticks{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tr{padding:8px 0;border-bottom:1px solid var(--line)}
+.tr .who b{display:block;font-size:16px}
+.tr .who span{font-size:14px;color:var(--mute)}
+.lane{position:relative;height:40px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;background:linear-gradient(180deg,#a9ddff,var(--sky));border:0;cursor:pointer;color:var(--bg);font:inherit;font-size:13px;font-weight:700;padding:0 8px;text-align:left;overflow:hidden;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar.now{background:linear-gradient(180deg,#ff86a7,var(--pink));color:#fff}
+.bar:hover{filter:brightness(1.12)}
+.dom{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.dom b{color:var(--ink)}
+@media(max-width:700px){.axis{display:none}.tr{grid-template-columns:minmax(0,1fr);gap:6px}.lane{height:34px}.tr .ticksm{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}}
+@media(min-width:701px){.ticksm{display:none}}
+/* skills */
+.alt{background:var(--panel)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px;margin-top:20px}
+.sk h3{font-size:15px;color:var(--sky);font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);white-space:nowrap}
+/* project cards */
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.pc{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:190px}
+.pc:hover{border-color:var(--sky)}
+.pc .co{color:var(--sky);font-weight:700;font-size:14px}
+.pc .yr{margin-top:auto;font-size:14px;color:var(--mute)}
+.pc .go{color:var(--pink);font-weight:700;font-size:14px}
+/* contact */
+footer{border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.ct dt{font-size:14px;color:var(--mute)}
+.ct dd{margin:2px 0 0;font-size:17px;overflow-wrap:anywhere}
+/* projects view */
+.pv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rail{position:sticky;top:84px;display:flex;flex-direction:column;gap:6px}
+.pl{display:block;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.pl span{display:block;font-size:14px;color:var(--mute)}
+.pl:hover{background:var(--panel)}
+.pl[aria-selected=true]{background:var(--panel);border-color:var(--sky)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);margin-bottom:16px;font-size:15px}
+.meta b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin:20px 0 28px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:6px}
+.code{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deep)}
+.ch{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 14px "JetBrains Mono",monospace;padding:0 16px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--pink);background:var(--deep)}
+.copy{margin-left:auto;background:none;border:0;color:var(--sky);font:inherit;font-weight:700;font-size:14px;padding:0 16px;min-height:44px;cursor:pointer}
+.cap{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+pre{margin:0;overflow-x:auto;padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:4;max-height:560px}
+pre code{background:none!important;padding:0!important;color:#dbe8f5}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#ff8fb0}
+.hljs-title,.hljs-title.class_,.hljs-type{color:var(--sky)}
+.hljs-string,.hljs-regexp{color:#ffd59a}
+.hljs-comment{color:#7f9ab3;font-style:italic}
+.hljs-number,.hljs-meta{color:#b8f0c8}
+.hljs-attr,.hljs-attribute,.hljs-params{color:#e6eef7}
+.hljs-tag,.hljs-name{color:#8fd3ff}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.note{margin-top:12px}
+@media(max-width:900px){.pv{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pl{flex:none;scroll-snap-align:start;border-color:var(--line)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .7s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#home">Srinidhi Chiruvolu</a>
+  <a class="nl" href="#home" data-v="home">Home</a>
+  <a class="nl" href="#projects" data-v="projects">Projects</a>
+  <a class="nl" href="#home" id="tocontact">Contact</a>
+</div></nav>
+
+<main id="v-home">
+  <section class="band"><div class="wrap">
+    <h1>Srinidhi Chiruvolu</h1>
+    <p class="role">Senior .NET Full Stack Developer · California</p>
+    <p class="lead">10+ years building enterprise applications across financial services, healthcare, government, retail and insurance. I work end to end: C# and ASP.NET Core services, Angular and React front ends, SQL Server and Oracle data layers, and Azure or AWS delivery with Docker, Kubernetes and CI/CD.</p>
+    <div class="row">
+      <a class="btn solid" href="#projects">View projects</a>
+      <a class="btn" href="mailto:srinidhichiruvolu142@gmail.com">Email me</a>
+    </div>
+
+    <div class="tl" aria-label="Career timeline">
+      <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+      <div id="lanes"></div>
+      <div class="dom"><span><b>Financial services</b> LPL Financial</span><span><b>Healthcare</b> Quest Diagnostics</span><span><b>Government</b> State of Utah</span><span><b>Retail</b> Kroger</span><span><b>Insurance</b> Star Life Insurance</span></div>
+    </div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Skills</h2>
+    <p class="mute" style="margin:0">The tools I use day to day, grouped by where they sit in the stack.</p>
+    <div class="sk" id="skills"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="mute" style="margin:0">One platform from each role, with what I built and code samples in that project's stack.</p>
+    <div class="pcs" id="cards"></div>
+  </div></section>
+
+  <footer class="band alt" id="contact"><div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">Open to senior .NET full stack roles. Email is the quickest way to reach me.</p>
+    <dl class="ct">
+      <div><dt>Email</dt><dd><a href="mailto:srinidhichiruvolu142@gmail.com">srinidhichiruvolu142@gmail.com</a></dd></div>
+      <div><dt>Location</dt><dd>California, USA</dd></div>
+      <div><dt>Education</dt><dd>Computer Science and Engineering<br><span class="small">Sri Indu Institute of Engineering and Technology, 2015</span></dd></div>
+    </dl>
+  </div></footer>
+</main>
+
+<main id="v-projects" hidden>
+  <section class="band"><div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Five platforms, newest first. Pick one to see the work and code samples.</p>
+    <div class="pv">
+      <div class="rail" role="tablist" aria-label="Projects" id="rail"></div>
+      <article id="detail" aria-live="polite"></article>
+    </div>
+  </div></section>
+</main>
+
+<!-- ===== Code samples (illustrative, written for this portfolio) ===== -->
+<script type="text/plain" id="lpl-0">
+// Advisor portfolio API: OAuth2/JWT-protected endpoint backed by an ADO.NET repository
+[ApiController]
+[Route("api/advisors/{advisorId:int}/clients/{clientId:int}/portfolio")]
+[Authorize(Policy = "AdvisorOnly")]
+public sealed class PortfolioController : ControllerBase
+{
+    private readonly IPortfolioRepository _portfolios;
+    private readonly ILogger<PortfolioController> _log;
+
+    public PortfolioController(IPortfolioRepository portfolios, ILogger<PortfolioController> log)
+    {
+        _portfolios = portfolios;
+        _log = log;
+    }
+
+    [HttpGet("holdings")]
+    [ProducesResponseType(typeof(IReadOnlyList<HoldingDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetHoldings(int advisorId, int clientId, CancellationToken ct)
+    {
+        // The JWT must carry the advisor's own id: advisors only see their own book
+        if (!User.HasClaim("advisor_id", advisorId.ToString()))
+            return Forbid();
+
+        var holdings = await _portfolios.GetHoldingsAsync(clientId, ct);
+        _log.LogInformation("Returned {Count} holdings for client {ClientId}", holdings.Count, clientId);
+        return Ok(holdings);
+    }
+}
+
+public sealed class PortfolioRepository : IPortfolioRepository
+{
+    private readonly string _connectionString;
+
+    public PortfolioRepository(IConfiguration config) =>
+        _connectionString = config.GetConnectionString("Portfolio")!;
+
+    public async Task<IReadOnlyList<HoldingDto>> GetHoldingsAsync(int clientId, CancellationToken ct)
+    {
+        await using var conn = new SqlConnection(_connectionString);
+        await using var cmd = new SqlCommand("dbo.usp_GetClientHoldings", conn)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+        cmd.Parameters.Add("@ClientId", SqlDbType.Int).Value = clientId;
+
+        await conn.OpenAsync(ct);
+        await using var reader = await cmd.ExecuteReaderAsync(ct);
+
+        var results = new List<HoldingDto>();
+        while (await reader.ReadAsync(ct))
+        {
+            results.Add(new HoldingDto(
+                reader.GetString(reader.GetOrdinal("Symbol")),
+                reader.GetDecimal(reader.GetOrdinal("Quantity")),
+                reader.GetDecimal(reader.GetOrdinal("MarketValue"))));
+        }
+        return results;
+    }
+}
+</script>
+<script type="text/plain" id="lpl-1">
+// Portfolio events: publish holding changes to Kafka so notifications and reports update asynchronously
+public sealed class PortfolioEventPublisher : IPortfolioEventPublisher, IDisposable
+{
+    private const string Topic = "portfolio.holdings.changed";
+    private readonly IProducer<string, string> _producer;
+    private readonly ILogger<PortfolioEventPublisher> _log;
+
+    public PortfolioEventPublisher(IOptions<KafkaOptions> options, ILogger<PortfolioEventPublisher> log)
+    {
+        var config = new ProducerConfig
+        {
+            BootstrapServers = options.Value.BootstrapServers,
+            Acks = Acks.All,              // wait for all in-sync replicas
+            EnableIdempotence = true      // no duplicates on retry
+        };
+        _producer = new ProducerBuilder<string, string>(config).Build();
+        _log = log;
+    }
+
+    public async Task PublishAsync(HoldingChanged evt, CancellationToken ct)
+    {
+        // Keyed by account so every change for one account stays in order on one partition
+        var message = new Message<string, string>
+        {
+            Key = evt.AccountId.ToString(),
+            Value = JsonSerializer.Serialize(evt)
+        };
+
+        try
+        {
+            var result = await _producer.ProduceAsync(Topic, message, ct);
+            _log.LogDebug("Published to {TopicPartitionOffset}", result.TopicPartitionOffset);
+        }
+        catch (ProduceException<string, string> ex)
+        {
+            _log.LogError(ex, "Kafka publish failed for account {AccountId}", evt.AccountId);
+            throw;
+        }
+    }
+
+    public void Dispose()
+    {
+        _producer.Flush(TimeSpan.FromSeconds(5));
+        _producer.Dispose();
+    }
+}
+</script>
+<script type="text/plain" id="lpl-2">
+// Advisor dashboard: holdings table fed by the portfolio API
+@Component({
+  selector: 'app-client-holdings',
+  templateUrl: './client-holdings.component.html',
+})
+export class ClientHoldingsComponent implements OnInit {
+  @Input({ required: true }) advisorId!: number;
+  @Input({ required: true }) clientId!: number;
+
+  holdings$!: Observable<Holding[]>;
+  totalValue$!: Observable<number>;
+  error = '';
+
+  constructor(private portfolio: PortfolioService) {}
+
+  ngOnInit(): void {
+    this.holdings$ = this.portfolio.getHoldings(this.advisorId, this.clientId).pipe(
+      catchError(() => {
+        this.error = 'Holdings could not be loaded. Try again shortly.';
+        return of([] as Holding[]);
+      }),
+      shareReplay(1)
+    );
+
+    this.totalValue$ = this.holdings$.pipe(
+      map(rows => rows.reduce((sum, h) => sum + h.marketValue, 0))
+    );
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class PortfolioService {
+  constructor(private http: HttpClient) {}
+
+  getHoldings(advisorId: number, clientId: number): Observable<Holding[]> {
+    return this.http.get<Holding[]>(
+      `/api/advisors/${advisorId}/clients/${clientId}/portfolio/holdings`
+    );
+  }
+}
+</script>
+<script type="text/plain" id="quest-0">
+// Specimen status update: validate the transition, save with EF Core, publish an event to RabbitMQ
+public sealed class SpecimenStatusService
+{
+    private static readonly Dictionary<SpecimenStatus, SpecimenStatus[]> Allowed = new()
+    {
+        [SpecimenStatus.Collected]  = new[] { SpecimenStatus.PickedUp },
+        [SpecimenStatus.PickedUp]   = new[] { SpecimenStatus.InTransit },
+        [SpecimenStatus.InTransit]  = new[] { SpecimenStatus.Received },
+        [SpecimenStatus.Received]   = new[] { SpecimenStatus.Processing, SpecimenStatus.Rejected },
+        [SpecimenStatus.Processing] = new[] { SpecimenStatus.Resulted },
+    };
+
+    private readonly LabDbContext _db;
+    private readonly IEventPublisher _events;
+
+    public SpecimenStatusService(LabDbContext db, IEventPublisher events)
+    {
+        _db = db;
+        _events = events;
+    }
+
+    public async Task<Result> ChangeStatusAsync(
+        Guid specimenId, SpecimenStatus next, string user, CancellationToken ct)
+    {
+        var specimen = await _db.Specimens.SingleOrDefaultAsync(s => s.Id == specimenId, ct);
+        if (specimen is null) return Result.NotFound();
+
+        if (!Allowed.TryGetValue(specimen.Status, out var targets) || !targets.Contains(next))
+            return Result.Invalid($"Cannot move from {specimen.Status} to {next}.");
+
+        specimen.Status = next;
+        _db.TrackingEvents.Add(new TrackingEvent(specimenId, next, user, DateTime.UtcNow));
+        await _db.SaveChangesAsync(ct);
+
+        // The event carries ids and status only, never patient details (HIPAA / PHI)
+        await _events.PublishAsync("specimen.status.changed",
+            new SpecimenStatusChanged(specimenId, next, DateTime.UtcNow), ct);
+
+        return Result.Ok();
+    }
+}
+
+public sealed class RabbitMqPublisher : IEventPublisher
+{
+    private readonly IModel _channel;
+    public RabbitMqPublisher(IModel channel) => _channel = channel;
+
+    public Task PublishAsync<T>(string routingKey, T message, CancellationToken ct)
+    {
+        var props = _channel.CreateBasicProperties();
+        props.Persistent = true;                 // survive a broker restart
+        props.ContentType = "application/json";
+
+        var body = JsonSerializer.SerializeToUtf8Bytes(message);
+        _channel.BasicPublish(exchange: "lab.events", routingKey: routingKey,
+                              basicProperties: props, body: body);
+        return Task.CompletedTask;
+    }
+}
+</script>
+<script type="text/plain" id="quest-1">
+// xUnit: the status rules are the heart of the service, so they get direct tests
+public class SpecimenStatusServiceTests
+{
+    private static LabDbContext NewDb() =>
+        new(new DbContextOptionsBuilder<LabDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options);
+
+    private static async Task<Specimen> SeedAsync(LabDbContext db, SpecimenStatus status)
+    {
+        var specimen = new Specimen { Id = Guid.NewGuid(), Status = status };
+        db.Specimens.Add(specimen);
+        await db.SaveChangesAsync();
+        return specimen;
+    }
+
+    [Fact]
+    public async Task Received_specimen_can_move_to_processing()
+    {
+        using var db = NewDb();
+        var specimen = await SeedAsync(db, SpecimenStatus.Received);
+        var events = new FakePublisher();
+
+        var result = await new SpecimenStatusService(db, events)
+            .ChangeStatusAsync(specimen.Id, SpecimenStatus.Processing, "lab.tech", default);
+
+        Assert.True(result.Succeeded);
+        Assert.Equal(SpecimenStatus.Processing, specimen.Status);
+        Assert.Single(events.Published);
+    }
+
+    [Theory]
+    [InlineData(SpecimenStatus.Collected, SpecimenStatus.Resulted)]   // skips stages
+    [InlineData(SpecimenStatus.Resulted, SpecimenStatus.Collected)]   // goes backwards
+    public async Task Invalid_transitions_are_rejected_and_nothing_is_published(
+        SpecimenStatus from, SpecimenStatus to)
+    {
+        using var db = NewDb();
+        var specimen = await SeedAsync(db, from);
+        var events = new FakePublisher();
+
+        var result = await new SpecimenStatusService(db, events)
+            .ChangeStatusAsync(specimen.Id, to, "lab.tech", default);
+
+        Assert.False(result.Succeeded);
+        Assert.Equal(from, specimen.Status);
+        Assert.Empty(events.Published);
+    }
+}
+</script>
+<script type="text/plain" id="utah-0">
+// Record search screen: debounced search with loading, error and empty states
+import { useEffect, useState } from 'react';
+
+export function RecordSearch({ onSelect }) {
+  const [query, setQuery] = useState('');
+  const [records, setRecords] = useState([]);
+  const [status, setStatus] = useState('idle'); // idle | loading | error
+
+  useEffect(() => {
+    if (query.trim().length < 3) {
+      setRecords([]);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setStatus('loading');
+      try {
+        const res = await fetch('/api/records?q=' + encodeURIComponent(query), {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(res.statusText);
+        setRecords(await res.json());
+        setStatus('idle');
+      } catch (err) {
+        if (err.name !== 'AbortError') setStatus('error');
+      }
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  return (
+    <section className="card p-3">
+      <label htmlFor="record-q" className="form-label">Search records</label>
+      <input id="record-q" className="form-control" value={query}
+             onChange={e => setQuery(e.target.value)}
+             placeholder="Name or record number" />
+
+      {status === 'loading' && <p className="text-muted mt-2">Searching…</p>}
+      {status === 'error' && <p role="alert" className="text-danger mt-2">Search failed. Please retry.</p>}
+      {status === 'idle' && query.length >= 3 && records.length === 0 &&
+        <p className="text-muted mt-2">No matching records.</p>}
+
+      <ul className="list-group mt-2">
+        {records.map(r => (
+          <li key={r.recordId} className="list-group-item list-group-item-action"
+              onClick={() => onSelect(r)}>
+            {r.recordNumber} – {r.displayName}
+            <span className="badge bg-secondary ms-2">{r.status}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+</script>
+<script type="text/plain" id="utah-1">
+-- Record workflow package: update a record and write its audit row in one transaction
+CREATE OR REPLACE PACKAGE BODY record_workflow_pkg AS
+
+  PROCEDURE update_record_status (
+    p_record_id   IN  records.record_id%TYPE,
+    p_new_status  IN  records.status%TYPE,
+    p_changed_by  IN  VARCHAR2,
+    p_rows_out    OUT NUMBER
+  ) IS
+    v_old_status  records.status%TYPE;
+  BEGIN
+    -- Lock the row so two workers can't change the same record at once
+    SELECT status
+      INTO v_old_status
+      FROM records
+     WHERE record_id = p_record_id
+       FOR UPDATE;
+
+    UPDATE records
+       SET status     = p_new_status,
+           updated_by = p_changed_by,
+           updated_at = SYSTIMESTAMP
+     WHERE record_id = p_record_id;
+
+    p_rows_out := SQL%ROWCOUNT;
+
+    INSERT INTO record_audit (record_id, old_status, new_status, changed_by, changed_at)
+    VALUES (p_record_id, v_old_status, p_new_status, p_changed_by, SYSTIMESTAMP);
+
+    COMMIT;
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      p_rows_out := 0;
+    WHEN OTHERS THEN
+      ROLLBACK;
+      RAISE;
+  END update_record_status;
+
+END record_workflow_pkg;
+/
+</script>
+<script type="text/plain" id="kroger-0">
+// Inventory adjustment: Dapper inside a SQL Server transaction, guarded against negative stock
+public sealed class InventoryRepository : IInventoryRepository
+{
+    private readonly IDbConnectionFactory _factory;
+    public InventoryRepository(IDbConnectionFactory factory) => _factory = factory;
+
+    public async Task<AdjustmentResult> AdjustStockAsync(StockAdjustment adj)
+    {
+        using (var conn = _factory.Create())
+        {
+            conn.Open();
+            using (var tx = conn.BeginTransaction())
+            {
+                const string updateSql = @"
+                    UPDATE dbo.StoreInventory
+                       SET OnHand = OnHand + @Delta,
+                           LastUpdated = SYSUTCDATETIME()
+                     WHERE StoreId = @StoreId
+                       AND Upc = @Upc
+                       AND OnHand + @Delta >= 0;";
+
+                var rows = await conn.ExecuteAsync(updateSql, adj, tx);
+                if (rows == 0)
+                {
+                    tx.Rollback();
+                    return AdjustmentResult.Rejected("Item not found, or stock would go below zero.");
+                }
+
+                const string movementSql = @"
+                    INSERT INTO dbo.StockMovement (StoreId, Upc, Delta, Reason, CreatedBy, CreatedAt)
+                    VALUES (@StoreId, @Upc, @Delta, @Reason, @CreatedBy, SYSUTCDATETIME());";
+
+                await conn.ExecuteAsync(movementSql, adj, tx);
+                tx.Commit();
+                return AdjustmentResult.Applied();
+            }
+        }
+    }
+}
+</script>
+<script type="text/plain" id="kroger-1">
+// Product lookup: RxJS-debounced search on the inventory screens, low-stock items flagged
+@Component({
+  selector: 'app-product-lookup',
+  templateUrl: './product-lookup.component.html',
+})
+export class ProductLookupComponent implements OnInit {
+  search = new FormControl('');
+  results$: Observable<ProductStock[]>;
+
+  constructor(
+    private inventory: InventoryService,
+    @Inject(STORE_ID) private storeId: number
+  ) {}
+
+  ngOnInit(): void {
+    this.results$ = this.search.valueChanges.pipe(
+      map((term: string) => (term || '').trim()),
+      debounceTime(250),
+      distinctUntilChanged(),
+      filter(term => term.length >= 2),
+      switchMap(term =>
+        this.inventory.findProducts(this.storeId, term).pipe(
+          catchError(() => of([] as ProductStock[]))
+        )
+      )
+    );
+  }
+
+  isLowStock(item: ProductStock): boolean {
+    return item.onHand <= item.reorderPoint;
+  }
+}
+</script>
+<script type="text/plain" id="star-0">
+// Policy renewal: ASP.NET MVC controller with server-side validation and anti-forgery protection
+public class RenewalController : Controller
+{
+    private readonly IPolicyService _policyService;
+
+    public RenewalController(IPolicyService policyService)
+    {
+        _policyService = policyService;
+    }
+
+    [HttpGet]
+    public ActionResult Edit(string policyNumber)
+    {
+        var policy = _policyService.GetPolicy(policyNumber);
+        if (policy == null) return HttpNotFound();
+
+        var model = new RenewalViewModel
+        {
+            PolicyNumber = policy.Number,
+            HolderName = policy.HolderName,
+            CurrentExpiry = policy.ExpiryDate,
+            Term = RenewalTerm.TwelveMonths
+        };
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public ActionResult Edit(RenewalViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+
+        var outcome = _policyService.Renew(model.PolicyNumber, model.Term, User.Identity.Name);
+        if (!outcome.Success)
+        {
+            ModelState.AddModelError("", outcome.Message);
+            return View(model);
+        }
+
+        TempData["Message"] = "Policy " + model.PolicyNumber + " renewed until "
+                              + outcome.NewExpiry.ToString("dd MMM yyyy") + ".";
+        return RedirectToAction("Details", new { policyNumber = model.PolicyNumber });
+    }
+}
+</script>
+<script type="text/plain" id="star-1">
+// Customer details: jQuery AJAX save without a full page reload
+$(function () {
+  var $form = $('#customer-form');
+  var $status = $('#save-status');
+
+  $form.on('submit', function (e) {
+    e.preventDefault();
+    $status.text('Saving...').removeClass('text-danger');
+
+    $.ajax({
+      url: $form.attr('action'),
+      type: 'POST',
+      data: $form.serialize()   // includes the anti-forgery token field
+    })
+      .done(function (res) {
+        $status.text(res.message);
+        $('#last-updated').text(res.updatedOn);
+      })
+      .fail(function (xhr) {
+        var msg = xhr.responseJSON && xhr.responseJSON.message
+          ? xhr.responseJSON.message
+          : 'Could not save changes. Please try again.';
+        $status.text(msg).addClass('text-danger');
+      });
+  });
+
+  // Show rider options only for term policies
+  $('#policy-type').on('change', function () {
+    $('#rider-options').toggle($(this).val() === 'TERM');
+  });
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const P=[
+ {id:'lpl',co:'LPL Financial',where:'Fort Mill, SC',role:'Senior .NET Full Stack Developer',from:[2024,5],to:null,dom:'Financial services',
+  name:'Advisor portfolio and client account platform',
+  sum:'A microservices platform that financial advisors use to onboard clients, track portfolios, manage accounts and run investment workflows, built to SOX and PCI DSS requirements.',
+  did:['Built backend modules in ASP.NET Web API and C# for onboarding, portfolio tracking, account management and advisor servicing, using the Repository pattern and dependency injection.','Developed Angular and TypeScript screens for advisors to manage client portfolios and review investment performance.','Secured REST APIs with OAuth2 and JWT, and kept data in SQL Server with T-SQL, stored procedures and SSRS reporting.','Integrated Apache Kafka for event-driven portfolio updates and notifications across services.','Shipped through Azure DevOps CI/CD to Docker on AKS, behind Azure API Management, with xUnit, Karma and Jasmine tests.'],
+  stack:['ASP.NET Web API','C#','Angular','TypeScript','ADO.NET','SQL Server','SSRS','Apache Kafka','OAuth2 / JWT','Azure App Services','Azure API Management','AKS','Docker','xUnit','Karma / Jasmine'],
+  code:[['PortfolioController.cs','csharp','REST endpoint with claim check, plus an ADO.NET repository calling a stored procedure.'],['PortfolioEventPublisher.cs','csharp','Kafka producer with idempotence, keyed by account to keep events in order.'],['client-holdings.component.ts','typescript','Angular component and service for the advisor holdings view.']]},
+ {id:'quest',co:'Quest Diagnostics',where:'Chantilly, VA',role:'Senior .NET Developer',from:[2021,12],to:[2024,3],dom:'Healthcare',
+  name:'Specimen tracking and lab workflow platform',
+  sum:'Microservices that follow each specimen from collection through pickup, routing, processing and results, giving lab operations live status visibility under HIPAA.',
+  did:['Engineered ASP.NET Core Web API services for specimen collection, pickup monitoring, routing updates, processing stages and alerts.','Implemented data access with Entity Framework Core over SQL Server stored procedures and views.','Introduced RabbitMQ for status notifications, background jobs and workflow events between lab services.','Built Angular screens for searching specimens and monitoring status, tested with Jest and Cypress.','Supported HIPAA, PHI handling and HL7 exchange; deployed with Docker on Amazon EKS and monitored in CloudWatch.'],
+  stack:['ASP.NET Core Web API','.NET Core','C#','Entity Framework Core','SQL Server','RabbitMQ','Angular','TypeScript','OAuth2 / JWT','HL7','AWS EC2 / S3 / CloudWatch','Amazon EKS','Docker','xUnit','Jest','Cypress'],
+  code:[['SpecimenStatusService.cs','csharp','Status transitions as data, saved with EF Core and announced over RabbitMQ.'],['SpecimenStatusServiceTests.cs','csharp','xUnit facts and theories covering valid and invalid transitions.']]},
+ {id:'utah',co:'State of Utah',where:'Salt Lake City, UT',role:'.NET Full Stack Developer',from:[2019,12],to:[2021,11],dom:'Government',
+  name:'Record management and workflow system',
+  sum:'An N-tier application where program staff search, review and update records and track workflow activity, with SOAP integrations to connected state and third-party systems.',
+  did:['Built React screens for searching records, reviewing details, updating information and tracking workflow activity.','Implemented ASP.NET Core Web API services for record management, workflow processing and data validation.','Built and consumed SOAP services exchanging XML with internal modules and third-party systems.','Wrote PL/SQL procedures, functions, packages and views in Oracle, and helped migrate legacy data into Oracle.','Added RabbitMQ for background processing; secured with OAuth2, OpenID Connect and SSL/TLS.'],
+  stack:['React','JavaScript','ASP.NET Core Web API','C#','SOAP / XML','ADO.NET','Oracle','PL/SQL','RabbitMQ','OAuth2 / OpenID Connect','AWS','Azure DevOps','NUnit','Jest / React Testing Library'],
+  code:[['RecordSearch.jsx','javascript','React search with debounce, request cancellation and every state handled.'],['record_workflow_pkg.sql','sql','Oracle PL/SQL package that updates a record and audits it in one transaction.']]},
+ {id:'kroger',co:'Kroger',where:'Blue Ash, OH',role:'.NET Developer',from:[2017,9],to:[2019,10],dom:'Retail',
+  name:'Store inventory and sales management system',
+  sum:'An internal retail application for store operations teams to review inventory levels, adjust stock, request replenishment and monitor sales across stores.',
+  did:['Built backend modules in .NET Core, ASP.NET MVC and Web API for stock adjustments, replenishment requests, product movement and store sales.','Implemented data access with Entity Framework Core and Dapper over SQL Server, with MongoDB for flexible catalog attributes and activity logs.','Developed Angular screens to search products, review stock levels and monitor sales, tested with Jasmine.','Used MSMQ for asynchronous inventory and replenishment messages to downstream retail systems.','Built Crystal Reports dashboards on stock movement and sales; hosted on Azure with Docker.'],
+  stack:['.NET Core','ASP.NET MVC','C#','Web API','Entity Framework Core','Dapper','SQL Server','MongoDB','Angular','TypeScript','RxJS','MSMQ','OAuth2 / RBAC','Azure','Docker','Crystal Reports','xUnit','Jasmine'],
+  code:[['InventoryRepository.cs','csharp','Dapper stock adjustment in a transaction that refuses negative stock.'],['product-lookup.component.ts','typescript','Angular lookup with RxJS debounce and low-stock flagging.']]},
+ {id:'star',co:'Star Life Insurance',where:'Hyderabad, India',role:'Software Developer',from:[2015,6],to:[2017,7],dom:'Insurance',
+  name:'Policy renewal and customer service system',
+  sum:'An internal insurance application for policy updates, renewal processing and customer service requests, delivered in a Waterfall model.',
+  did:['Built backend modules in .NET, ASP.NET MVC and C# for policy updates, customer changes, renewals and service requests.','Developed and enhanced UI components with HTML, CSS, JavaScript, jQuery and AJAX, adding fields and controls as requirements changed.','Built and consumed SOAP web services using XML to talk to connected internal systems.','Helped migrate older service components from VB.NET to C#.','Tested with NUnit and Selenium; worked in Visual Studio, SSMS and TFS.'],
+  stack:['.NET','ASP.NET MVC','C#','jQuery / AJAX','JavaScript','React','SOAP / XML','PostgreSQL','NUnit','Selenium','Azure','TFS'],
+  code:[['RenewalController.cs','csharp','MVC renewal flow with model validation and anti-forgery protection.'],['customer-details.js','javascript','jQuery AJAX save with clear success and error messages.']]}
+];
+const SK=[
+ ['Backend','C#, .NET Core, ASP.NET Core Web API, ASP.NET MVC, Web API, WCF, LINQ, Multithreading'],
+ ['Frontend','Angular, React, TypeScript, JavaScript (ES6+), Redux Toolkit, RxJS, HTML5, CSS3, Bootstrap, jQuery, AJAX'],
+ ['Data','SQL Server, Oracle, PostgreSQL, MongoDB, T-SQL, PL/SQL, Entity Framework Core, ADO.NET, Dapper'],
+ ['Cloud and DevOps','Azure (App Service, AKS, API Management, Monitor), AWS (EC2, S3, EKS, API Gateway, Lambda, CloudWatch), Docker, Kubernetes, Azure DevOps CI/CD'],
+ ['Messaging and APIs','REST, SOAP, Apache Kafka, RabbitMQ, MSMQ, JSON, XML'],
+ ['Security and compliance','OAuth2, JWT, OpenID Connect, RBAC, SSL/TLS, HIPAA, PHI, PCI DSS, SOX, EDI 837 / 835'],
+ ['Testing','xUnit, NUnit, Jest, React Testing Library, Karma, Jasmine, Cypress, Selenium, Postman, Swagger UI'],
+ ['Practices and tools','Microservices, N-Tier, MVC, Repository pattern, Dependency Injection, Agile / Scrum, Git, Visual Studio, JIRA']
+];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();
+const A0=2015,A1=now.getFullYear()+1;
+const pos=d=>((d[0]+(d[1]-1)/12)-A0)/(A1-A0)*100;
+const nowD=[now.getFullYear(),now.getMonth()+1];
+const span=p=>M[p.from[1]-1]+' '+p.from[0]+' – '+(p.to?M[p.to[1]-1]+' '+p.to[0]:'Present');
+const $=id=>document.getElementById(id);
+
+let ticks='';for(let y=A0;y<A1;y++){const show=(A1-A0)<=12||y%2===1;ticks+='<span style="left:'+(pos([y,1])+100/(A1-A0)/2)+'%">'+(show?y:'')+'</span>'}
+$('ticks').innerHTML=ticks;
+$('lanes').innerHTML=P.map(p=>{const l=pos(p.from),r=pos(p.to||nowD);return '<div class="tr"><div class="who"><b>'+esc(p.co)+'</b><span>'+esc(p.role)+'</span></div><div><div class="lane"><button class="bar'+(p.to?'':' now')+'" style="left:'+l+'%;width:'+(r-l)+'%" data-p="'+p.id+'" aria-label="'+esc(p.co+', '+span(p)+'. Open project')+'">'+esc(p.dom)+'</button></div><div class="ticksm"><span>'+esc(span(p))+'</span></div></div></div>'}).join('');
+$('skills').innerHTML=SK.map(g=>'<div><h3>'+esc(g[0])+'</h3><div class="chips">'+g[1].split(', ').map(s=>'<span class="chip">'+esc(s)+'</span>').join('')+'</div></div>').join('');
+$('cards').innerHTML=P.map(p=>'<a class="pc" href="#'+p.id+'"><span class="co">'+esc(p.co)+'</span><h3>'+esc(p.name)+'</h3><span class="small">'+esc(p.stack.slice(0,4).join(', '))+'</span><span class="yr">'+esc(span(p))+'</span><span class="go">See project and code</span></a>').join('');
+$('rail').innerHTML=P.map(p=>'<button class="pl" role="tab" data-p="'+p.id+'" aria-selected="false">'+esc(p.co)+'<span>'+esc(span(p))+'</span></button>').join('');
+
+let cur=P[0],tab=0;
+const codeOf=(id,i)=>{const el=document.getElementById(id+'-'+i);return el?el.textContent.replace(/^\n/,'').replace(/\s+$/,''):''};
+function renderCode(){
+  const c=cur.code[tab];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.setAttribute('aria-selected',i===tab));
+  $('cap').textContent=c[2];
+  const el=$('src');el.className='language-'+c[1];el.removeAttribute('data-highlighted');el.textContent=codeOf(cur.id,tab);
+  try{if(window.hljs)hljs.highlightElement(el)}catch(e){}
+  $('copy').textContent='Copy';
+}
+function renderProject(p){
+  cur=p;tab=0;
+  document.querySelectorAll('.pl').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p.id));
+  const i=P.indexOf(p),prev=P[i-1],next=P[i+1];
+  $('detail').innerHTML='<p class="role" style="margin:0 0 4px">'+esc(p.co)+'</p><h2>'+esc(p.name)+'</h2>'+
+   '<div class="meta"><span><b>'+esc(p.role)+'</b></span><span>'+esc(span(p))+'</span><span>'+esc(p.where)+'</span><span>'+esc(p.dom)+'</span></div>'+
+   '<p class="lead" style="margin:0">'+esc(p.sum)+'</p>'+
+   '<div class="cols"><div><h3>What I built</h3><ul>'+p.did.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></div><div><h3>Tech stack</h3><div class="chips">'+p.stack.map(s=>'<span class="chip">'+esc(s)+'</span>').join('')+'</div></div></div>'+
+   '<h3>Code samples</h3><div class="code"><div class="ch" role="tablist" aria-label="Code files">'+p.code.map((c,k)=>'<button class="tab" role="tab" data-t="'+k+'">'+esc(c[0])+'</button>').join('')+'<button class="copy" id="copy">Copy</button></div><div class="cap" id="cap"></div><pre><code id="src"></code></pre></div>'+
+   '<p class="small note">Illustrative samples written for this portfolio in the project\'s stack and patterns. They are not code from the client\'s systems.</p>'+
+   '<div class="pn">'+(prev?'<a class="btn" href="#'+prev.id+'">Newer: '+esc(prev.co)+'</a>':'<span></span>')+(next?'<a class="btn" href="#'+next.id+'">Older: '+esc(next.co)+'</a>':'')+'</div>';
+  renderCode();
+}
+function route(){
+  const h=location.hash.slice(1);
+  const p=P.find(x=>x.id===h);
+  const proj=h==='projects'||!!p;
+  $('v-home').hidden=proj;$('v-projects').hidden=!proj;
+  document.querySelectorAll('.nl[data-v]').forEach(a=>a.toggleAttribute('aria-current',false));
+  const act=document.querySelector('.nl[data-v="'+(proj?'projects':'home')+'"]');if(act)act.setAttribute('aria-current','page');
+  if(proj){renderProject(p||(cur&&h==='projects'?P[0]:P[0]));window.scrollTo(0,0)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');
+  if(b){location.hash=b.dataset.p;return}
+  const t=e.target.closest('.tab');
+  if(t){tab=+t.dataset.t;renderCode();return}
+  if(e.target.id==='copy'){
+    const btn=e.target;
+    navigator.clipboard.writeText(codeOf(cur.id,tab)).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Select the code to copy'});
+    return;
+  }
+  if(e.target.id==='tocontact'){
+    e.preventDefault();
+    if(location.hash&&location.hash!=='#home'){location.hash='home'}
+    setTimeout(()=>$('contact').scrollIntoView({behavior:'smooth'}),30);
+  }
+});
+$('rail').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();
+  const i=P.indexOf(cur),d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;
+  const n=P[(i+d+P.length)%P.length];location.hash=n.id;
+  setTimeout(()=>{const el=document.querySelector('.pl[data-p="'+n.id+'"]');if(el){el.focus();el.scrollIntoView({block:'nearest',inline:'nearest'})}},0);
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
